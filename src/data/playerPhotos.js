@@ -1,4 +1,6 @@
-// Auto-verified portrait URLs via Wikipedia REST Summary API
+import msDhoniPortrait from '../assets/ms-dhoni-stylish.jpg';
+
+// Auto-verified portrait URLs via Wikipedia REST Summary API (+ custom styled Dhoni portrait)
 export const PLAYER_PHOTOS = {
   "don-bradman": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Don_Bradman_1930.jpg/330px-Don_Bradman_1930.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "jack-hobbs": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jack_Hobbs_c1920.jpg/330px-Jack_Hobbs_c1920.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -20,7 +22,7 @@ export const PLAYER_PHOTOS = {
   "rahul-dravid": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rahul_Dravid_in_2024.jpg/330px-Rahul_Dravid_in_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "kumar-sangakkara": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Kumar_Sangakkara_bat_in_hand.JPG/330px-Kumar_Sangakkara_bat_in_hand.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "ab-de-villiers": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AB_de_Villiers_2.jpg/330px-AB_de_Villiers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "ms-dhoni": "https://upload.wikimedia.org/wikipedia/commons/b/bc/MS_Dhoni_%28late_2010s%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "ms-dhoni": msDhoniPortrait,
   "adam-gilchrist": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Adam_Gilchrist_of_Australia_%28cropped%29.jpg/330px-Adam_Gilchrist_of_Australia_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "glenn-mcgrath": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Glenn_McGrath_Portrait%2C_2011%2C_jjron.jpg/330px-Glenn_McGrath_Portrait%2C_2011%2C_jjron.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "dale-steyn": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Dale_Steyn_YM.jpg/330px-Dale_Steyn_YM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
