@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import PlayerDossierModal from './components/PlayerDossierModal.jsx';
+import ScoreboardTicker from './components/ScoreboardTicker.jsx';
+import { PLAYERS } from './data/players.js';
 import CompareView from './views/CompareView.jsx';
+import CricketQuizView from './views/CricketQuizView.jsx';
+import DreamXIView from './views/DreamXIView.jsx';
 import FormatsView from './views/FormatsView.jsx';
 import OverviewView from './views/OverviewView.jsx';
 import PlayersDirectoryView from './views/PlayersDirectoryView.jsx';
@@ -10,7 +14,7 @@ import TimelineView from './views/TimelineView.jsx';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('test-day');
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [directorySearch, setDirectorySearch] = useState('');
   const [compareIds, setCompareIds] = useState(['sachin-tendulkar', 'virat-kohli', 'don-bradman']);
@@ -30,6 +34,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleRandomPlayer = () => {
+    const pool = selectedPlayer
+      ? PLAYERS.filter((p) => p.id !== selectedPlayer.id)
+      : PLAYERS;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) setSelectedPlayer(pick);
+  };
+
   const handleComparePlayer = (playerId) => {
     setCompareIds((prev) => {
       const rest = prev.filter((id) => id !== playerId);
@@ -46,8 +58,11 @@ export default function App() {
         activeTab={activeTab}
         onNavigate={handleNavigate}
         theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        onSelectTheme={setTheme}
+        onRandomPlayer={handleRandomPlayer}
       />
+
+      <ScoreboardTicker onSelectPlayer={setSelectedPlayer} />
 
       <main style={{ flex: 1 }}>
         {activeTab === 'overview' && (
@@ -78,6 +93,10 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'dream-xi' && <DreamXIView onSelectPlayer={setSelectedPlayer} />}
+
+        {activeTab === 'quiz' && <CricketQuizView onSelectPlayer={setSelectedPlayer} />}
+
         {activeTab === 'timeline' && <TimelineView onSelectPlayer={setSelectedPlayer} />}
       </main>
 
@@ -92,9 +111,12 @@ export default function App() {
             gap: 12,
           }}
         >
-          <div>
-            <strong style={{ color: '#f8f6f0' }}>Cricket Chronicle</strong> — Complete Players,
-            Formats &amp; All-Time Records Archive (1877–2026)
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="cricket-ball-dot" />
+            <span>
+              <strong style={{ color: '#f8f6f0' }}>Cricket Chronicle</strong> — Complete Players,
+              Formats, Dream XI, Quiz &amp; All-Time Records (1877–2026)
+            </span>
           </div>
           <div>Men’s &amp; Women’s International · Test · ODI · T20I · First-Class &amp; IPL/WPL</div>
         </div>

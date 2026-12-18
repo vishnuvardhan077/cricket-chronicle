@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen, GitCompare, History, Search, Trophy, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, GitCompare, History, Search, Shield, Trophy, Users, Zap } from 'lucide-react';
 import { ERAS, FORMAT_DETAILS } from '../data/countries.js';
 import { PLAYERS } from '../data/players.js';
 import { ALL_TIME_RECORDS } from '../data/records.js';
@@ -34,6 +34,7 @@ export default function OverviewView({ onSelectPlayer, onNavigate, onSearchPlaye
     <div>
       {/* Editorial Hero */}
       <section className="hero-banner">
+        <div className="hero-pitch-strip" />
         <div className="container hero-grid">
           <div>
             <div className="hero-eyebrow">
@@ -129,6 +130,18 @@ export default function OverviewView({ onSelectPlayer, onNavigate, onSearchPlaye
               icon: GitCompare,
               title: 'Cross-Era Comparator',
               desc: 'Compare any 2 or 3 players side-by-side across all formats.',
+            },
+            {
+              tab: 'dream-xi',
+              icon: Shield,
+              title: 'Dream XI Builder',
+              desc: 'Draft your ultimate 1–11 Playing XI on the stadium pitch.',
+            },
+            {
+              tab: 'quiz',
+              icon: Zap,
+              title: 'Cricket Quiz Arena',
+              desc: 'Hit boundaries & sixes in a 12-ball all-time trivia match.',
             },
           ].map((item) => {
             const Icon = item.icon;

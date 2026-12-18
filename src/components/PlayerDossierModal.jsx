@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Award, Calendar, GitCompare, MapPin, Shield, Star, Trophy, X } from 'lucide-react';
 import { COUNTRIES, ERAS } from '../data/countries.js';
-import { getInitials, getPlayerTotals } from '../data/players.js';
+import { getInitials, getPlayerMilestoneBadges, getPlayerTotals } from '../data/players.js';
 
 function FormatStatsSection({ title, stat }) {
   if (!stat) {
@@ -139,6 +139,7 @@ export default function PlayerDossierModal({ player, onClose, onComparePlayer })
   };
   const eraObj = ERAS.find((e) => e.id === player.era);
   const totals = getPlayerTotals(player);
+  const milestoneBadges = getPlayerMilestoneBadges(player);
 
   const tabs = [
     { id: 'summary', label: 'All Formats Summary' },
@@ -167,6 +168,7 @@ export default function PlayerDossierModal({ player, onClose, onComparePlayer })
     >
       <div className="dossier-modal">
         <div className="dossier-hero">
+          <div className="hero-pitch-strip" />
           <button className="dossier-close" onClick={onClose} type="button" aria-label="Close dossier">
             <X size={20} />
           </button>
@@ -218,6 +220,27 @@ export default function PlayerDossierModal({ player, onClose, onComparePlayer })
         </div>
 
         <div className="dossier-body">
+          {/* Career Milestone Badges */}
+          {milestoneBadges.length > 0 && (
+            <div className="badge-row" style={{ marginBottom: 18 }}>
+              {milestoneBadges.map((b) => (
+                <span
+                  key={b.label}
+                  className={`badge ${
+                    b.tone === 'gold'
+                      ? 'badge-era'
+                      : b.tone === 'crimson'
+                        ? 'badge-crimson'
+                        : 'badge-active'
+                  }`}
+                >
+                  <span className="cricket-ball-dot" style={{ width: 10, height: 10 }} />
+                  {b.label}
+                </span>
+              ))}
+            </div>
+          )}
+
           {/* Quick Totals Strip */}
           <div className="info-grid" style={{ marginBottom: 20 }}>
             <div className="info-box">

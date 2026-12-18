@@ -5,22 +5,31 @@ import {
   Compass,
   GitCompare,
   History,
-  Moon,
-  Sun,
+  Shield,
+  Shuffle,
   Trophy,
   Users,
+  Zap,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: Compass },
-  { id: 'players', label: 'All Players', icon: Users },
+  { id: 'overview', label: 'Pavilion', icon: Compass },
+  { id: 'players', label: 'Players', icon: Users },
   { id: 'formats', label: 'Formats', icon: BookOpen },
-  { id: 'records', label: 'All-Time Records', icon: Trophy },
+  { id: 'records', label: 'Records', icon: Trophy },
   { id: 'compare', label: 'Compare', icon: GitCompare },
-  { id: 'timeline', label: 'Eras Timeline', icon: History },
+  { id: 'dream-xi', label: 'Dream XI', icon: Shield },
+  { id: 'quiz', label: 'Quiz', icon: Zap },
+  { id: 'timeline', label: 'Eras', icon: History },
 ];
 
-export default function Navbar({ activeTab, onNavigate, theme, onToggleTheme }) {
+const CRICKET_THEMES = [
+  { id: 'test-day', label: 'Test Day' },
+  { id: 'pink-night', label: 'Pink Ball' },
+  { id: 't20-lights', label: 'T20 Lights' },
+];
+
+export default function Navbar({ activeTab, onNavigate, theme, onSelectTheme, onRandomPlayer }) {
   return (
     <header className="top-nav">
       <div className="container top-nav-inner">
@@ -30,7 +39,7 @@ export default function Navbar({ activeTab, onNavigate, theme, onToggleTheme }) 
           </div>
           <div>
             <div className="brand-title">Cricket Chronicle</div>
-            <div className="brand-sub">Players · Formats · All-Time Records</div>
+            <div className="brand-sub">Lord’s Turf · All Eras · World Records</div>
           </div>
         </button>
 
@@ -42,7 +51,7 @@ export default function Navbar({ activeTab, onNavigate, theme, onToggleTheme }) 
               onClick={() => onNavigate(id)}
               className={`nav-btn ${activeTab === id ? 'active' : ''}`}
             >
-              <Icon size={16} />
+              <Icon size={15} />
               <span>{label}</span>
             </button>
           ))}
@@ -51,13 +60,26 @@ export default function Navbar({ activeTab, onNavigate, theme, onToggleTheme }) 
         <div className="nav-actions">
           <button
             type="button"
-            className="icon-btn"
-            onClick={onToggleTheme}
-            title={theme === 'light' ? 'Switch to Floodlight Dark mode' : 'Switch to Pavilion Light mode'}
-            aria-label="Toggle color theme"
+            className="random-btn"
+            onClick={onRandomPlayer}
+            title="Open a random cricket player's complete dossier"
           >
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+            <Shuffle size={14} />
+            <span>Random Legend</span>
           </button>
+
+          <div className="theme-switcher" role="group" aria-label="Cricket stadium theme">
+            {CRICKET_THEMES.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`theme-pill ${theme === t.id ? 'active' : ''}`}
+                onClick={() => onSelectTheme(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </header>
