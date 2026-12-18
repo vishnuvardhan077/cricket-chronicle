@@ -5,8 +5,9 @@ import { getPlayerTotals, PLAYERS } from '../data/players.js';
 import PlayerAvatar from '../components/PlayerAvatar.jsx';
 
 const PRESET_MATCHUPS = [
+  { label: 'Captain Cool & Legends', ids: ['ms-dhoni', 'virat-kohli', 'sachin-tendulkar'] },
   { label: 'Greatest Batters Across Eras', ids: ['don-bradman', 'sachin-tendulkar', 'virat-kohli'] },
-  { label: 'Modern Fab Four', ids: ['virat-kohli', 'steve-smith', 'joe-root'] },
+  { label: 'Wicketkeeper Legends', ids: ['ms-dhoni', 'kumar-sangakkara', 'adam-gilchrist'] },
   { label: 'All-Time Fast Bowlers', ids: ['wasim-akram', 'dale-steyn', 'jasprit-bumrah'] },
   { label: 'Greatest All-Rounders', ids: ['garfield-sobers', 'jacques-kallis', 'ben-stokes'] },
   { label: 'Spin Wizards', ids: ['muttiah-muralitharan', 'shane-warne', 'r-ashwin'] },
@@ -17,7 +18,7 @@ export default function CompareView({ initialPlayerIds, onSelectPlayer }) {
   const [selectedIds, setSelectedIds] = useState(
     initialPlayerIds && initialPlayerIds.length >= 2
       ? initialPlayerIds.slice(0, 3)
-      : ['sachin-tendulkar', 'virat-kohli', 'don-bradman']
+      : ['ms-dhoni', 'virat-kohli', 'sachin-tendulkar']
   );
   const [format, setFormat] = useState('combined');
 

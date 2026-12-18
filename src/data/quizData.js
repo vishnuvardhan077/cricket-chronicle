@@ -1,5 +1,14 @@
 export const QUIZ_QUESTIONS = [
   {
+    id: 'q0',
+    format: 'All Formats',
+    question: 'Who is the ONLY captain in men’s cricket history to win all three ICC white-ball trophies (2007 T20 WC, 2011 ODI WC, 2013 Champions Trophy)?',
+    options: ['Ricky Ponting', 'MS Dhoni', 'Rohit Sharma', 'Clive Lloyd'],
+    answerIndex: 1,
+    playerId: 'ms-dhoni',
+    explanation: 'MS Dhoni led India to all three ICC white-ball titles, holds the world record for 195 international stumpings, and hit 183* as an ODI wicketkeeper.',
+  },
+  {
     id: 'q1',
     format: 'Test',
     question: 'Who holds the all-time Test batting average record of 99.94 across 52 Tests?',
@@ -110,6 +119,26 @@ export const QUIZ_QUESTIONS = [
 ];
 
 export const DREAM_XI_PRESETS = [
+  {
+    id: 'dhoni-world-xi',
+    name: "MS Dhoni's All-Time World ODI XI",
+    format: 'odi',
+    captainId: 'ms-dhoni',
+    keeperId: 'ms-dhoni',
+    playerIds: [
+      'ms-dhoni',
+      'sachin-tendulkar',
+      'rohit-sharma',
+      'virat-kohli',
+      'viv-richards',
+      'ab-de-villiers',
+      'kapil-dev',
+      'wasim-akram',
+      'mitchell-starc',
+      'glenn-mcgrath',
+      'muttiah-muralitharan',
+    ],
+  },
   {
     id: 'all-time-test',
     name: 'All-Time World Test XI',

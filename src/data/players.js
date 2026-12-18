@@ -3,11 +3,17 @@ import { MODERN_PLAYERS } from './playersModern.js';
 import { CURRENT_PLAYERS } from './playersCurrent.js';
 import { EXTRA_PLAYERS } from './playersExtra.js';
 
-export const PLAYERS = [
+const ALL_RAW_PLAYERS = [
   ...LEGEND_PLAYERS,
   ...MODERN_PLAYERS,
   ...CURRENT_PLAYERS,
   ...EXTRA_PLAYERS,
+];
+
+// Keep MS Dhoni at the top of the roster
+export const PLAYERS = [
+  ...ALL_RAW_PLAYERS.filter((p) => p.id === 'ms-dhoni'),
+  ...ALL_RAW_PLAYERS.filter((p) => p.id !== 'ms-dhoni'),
 ];
 
 export const FORMAT_KEYS = ['test', 'odi', 't20i'];

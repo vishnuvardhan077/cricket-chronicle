@@ -17,7 +17,7 @@ export default function App() {
   const [theme, setTheme] = useState('test-day');
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [directorySearch, setDirectorySearch] = useState('');
-  const [compareIds, setCompareIds] = useState(['sachin-tendulkar', 'virat-kohli', 'don-bradman']);
+  const [compareIds, setCompareIds] = useState(['ms-dhoni', 'virat-kohli', 'sachin-tendulkar']);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);

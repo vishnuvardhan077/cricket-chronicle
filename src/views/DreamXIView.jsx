@@ -6,8 +6,8 @@ import { DREAM_XI_PRESETS } from '../data/quizData.js';
 import PlayerAvatar from '../components/PlayerAvatar.jsx';
 
 export default function DreamXIView({ onSelectPlayer }) {
-  const [format, setFormat] = useState('test');
-  const [lineupName, setLineupName] = useState('All-Time World Test XI');
+  const [format, setFormat] = useState(DREAM_XI_PRESETS[0].format);
+  const [lineupName, setLineupName] = useState(DREAM_XI_PRESETS[0].name);
   const [playerIds, setPlayerIds] = useState(DREAM_XI_PRESETS[0].playerIds);
   const [captainId, setCaptainId] = useState(DREAM_XI_PRESETS[0].captainId);
   const [keeperId, setKeeperId] = useState(DREAM_XI_PRESETS[0].keeperId);

@@ -2,6 +2,7 @@ import React from 'react';
 import { PLAYERS } from '../data/players.js';
 
 const TICKER_HIGHLIGHTS = [
+  { label: 'MS DHONI: 3 ICC White-Ball Trophies · 195 Intl Stumpings · 17,266 Intl Runs', playerId: 'ms-dhoni' },
   { label: 'BRADMAN: 99.94 Test Avg (52 Tests)', playerId: 'don-bradman' },
   { label: 'TENDULKAR: 34,357 Intl Runs · 100 Centuries', playerId: 'sachin-tendulkar' },
   { label: 'MURALITHARAN: 800 Test Wkts · 1,347 Intl Wkts', playerId: 'muttiah-muralitharan' },

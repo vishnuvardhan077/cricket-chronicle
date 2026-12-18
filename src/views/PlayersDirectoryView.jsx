@@ -16,7 +16,7 @@ export default function PlayersDirectoryView({
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [roleFilter, setRoleFilter] = useState('ALL');
-  const [sortBy, setSortBy] = useState('runs');
+  const [sortBy, setSortBy] = useState('featured');
   const [viewMode, setViewMode] = useState('grid');
 
   const filteredPlayers = useMemo(() => {
@@ -54,6 +54,11 @@ export default function PlayersDirectoryView({
     });
 
     return list.sort((a, b) => {
+      if (sortBy === 'featured') {
+        if (a.id === 'ms-dhoni') return -1;
+        if (b.id === 'ms-dhoni') return 1;
+        return getPlayerTotals(b).runs - getPlayerTotals(a).runs;
+      }
       const ta = getPlayerTotals(a);
       const tb = getPlayerTotals(b);
       if (sortBy === 'runs') return tb.runs - ta.runs;
@@ -74,7 +79,7 @@ export default function PlayersDirectoryView({
     setStatusFilter('ALL');
     setCategoryFilter('ALL');
     setRoleFilter('ALL');
-    setSortBy('runs');
+    setSortBy('featured');
   };
 
   return (
@@ -212,6 +217,7 @@ export default function PlayersDirectoryView({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
             >
+              <option value="featured">Featured (MS Dhoni #1)</option>
               <option value="runs">Most Intl Runs</option>
               <option value="wickets">Most Intl Wickets</option>
               <option value="hundreds">Most Centuries</option>

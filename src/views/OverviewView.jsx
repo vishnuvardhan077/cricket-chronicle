@@ -14,10 +14,10 @@ export default function OverviewView({ onSelectPlayer, onNavigate, onSearchPlaye
   };
 
   const featuredIds = [
-    'don-bradman',
-    'sachin-tendulkar',
+    'ms-dhoni',
     'virat-kohli',
-    'muttiah-muralitharan',
+    'sachin-tendulkar',
+    'don-bradman',
     'jasprit-bumrah',
     'ellyse-perry',
   ];
