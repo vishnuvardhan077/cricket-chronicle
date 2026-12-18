@@ -1,6 +1,7 @@
 import React from 'react';
 import { COUNTRIES, ERAS } from '../data/countries.js';
-import { getInitials, getPlayedFormats, getPlayerTotals } from '../data/players.js';
+import { getPlayedFormats, getPlayerTotals } from '../data/players.js';
+import PlayerAvatar from './PlayerAvatar.jsx';
 
 export default function PlayerCard({ player, onSelect }) {
   const country = COUNTRIES[player.country] || {
@@ -28,20 +29,7 @@ export default function PlayerCard({ player, onSelect }) {
       }}
     >
       <div className="player-card-top">
-        <div
-          className="player-avatar"
-          style={{
-            background: `linear-gradient(135deg, ${country.color}, #0b192c)`,
-            borderColor: country.accent,
-          }}
-        >
-          <span>{getInitials(player.name)}</span>
-          {player.jersey && player.jersey !== 'Pre-jersey era' && (
-            <span style={{ fontSize: '0.62rem', opacity: 0.85, fontFamily: 'var(--font-mono)' }}>
-              #{player.jersey.split('/')[0].trim()}
-            </span>
-          )}
-        </div>
+        <PlayerAvatar player={player} size={62} borderRadius={14} />
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 className="player-name">{player.name}</h3>

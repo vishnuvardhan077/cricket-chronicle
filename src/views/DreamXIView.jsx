@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Crown, RotateCcw, Shield, Sparkles, Trash2 } from 'lucide-react';
 import { COUNTRIES } from '../data/countries.js';
-import { getInitials, getPlayerTotals, PLAYERS } from '../data/players.js';
+import { getPlayerTotals, PLAYERS } from '../data/players.js';
 import { DREAM_XI_PRESETS } from '../data/quizData.js';
+import PlayerAvatar from '../components/PlayerAvatar.jsx';
 
 export default function DreamXIView({ onSelectPlayer }) {
   const [format, setFormat] = useState('test');
@@ -267,18 +268,7 @@ export default function DreamXIView({ onSelectPlayer }) {
                         {idx + 1}
                       </span>
 
-                      <div
-                        className="player-avatar"
-                        style={{
-                          width: 38,
-                          height: 38,
-                          fontSize: '0.82rem',
-                          borderRadius: 10,
-                          background: `linear-gradient(135deg, ${c?.color || '#1b5eb8'}, #07111e)`,
-                        }}
-                      >
-                        {getInitials(p.name)}
-                      </div>
+                      <PlayerAvatar player={p} size={40} borderRadius={10} showJersey={false} />
 
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontWeight: 700, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2 } from 'lucide-react';
 import { COUNTRIES, FORMAT_DETAILS } from '../data/countries.js';
 import { PLAYERS } from '../data/players.js';
+import PlayerAvatar from '../components/PlayerAvatar.jsx';
 
 export default function FormatsView({ onSelectPlayer }) {
   const [selectedFormat, setSelectedFormat] = useState('test');
@@ -145,9 +146,14 @@ export default function FormatsView({ onSelectPlayer }) {
                         {idx + 1}
                       </td>
                       <td>
-                        <div style={{ fontWeight: 700 }}>{p.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                          {c?.flag} {c?.name}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <PlayerAvatar player={p} size={34} borderRadius={8} showJersey={false} />
+                          <div>
+                            <div style={{ fontWeight: 700 }}>{p.name}</div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                              {c?.flag} {c?.name}
+                            </div>
+                          </div>
                         </div>
                       </td>
                       <td className="num-cell">{s.matches}</td>
@@ -192,9 +198,14 @@ export default function FormatsView({ onSelectPlayer }) {
                         {idx + 1}
                       </td>
                       <td>
-                        <div style={{ fontWeight: 700 }}>{p.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                          {c?.flag} {c?.name}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <PlayerAvatar player={p} size={34} borderRadius={8} showJersey={false} />
+                          <div>
+                            <div style={{ fontWeight: 700 }}>{p.name}</div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                              {c?.flag} {c?.name}
+                            </div>
+                          </div>
                         </div>
                       </td>
                       <td className="num-cell">{s.matches}</td>

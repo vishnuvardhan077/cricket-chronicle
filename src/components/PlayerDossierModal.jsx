@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Award, Calendar, GitCompare, MapPin, Shield, Star, Trophy, X } from 'lucide-react';
 import { COUNTRIES, ERAS } from '../data/countries.js';
-import { getInitials, getPlayerMilestoneBadges, getPlayerTotals } from '../data/players.js';
+import { getPlayerMilestoneBadges, getPlayerTotals } from '../data/players.js';
+import PlayerAvatar from './PlayerAvatar.jsx';
 
 function FormatStatsSection({ title, stat }) {
   if (!stat) {
@@ -174,18 +175,7 @@ export default function PlayerDossierModal({ player, onClose, onComparePlayer })
           </button>
 
           <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap', paddingRight: 44 }}>
-            <div
-              className="player-avatar"
-              style={{
-                width: 78,
-                height: 78,
-                fontSize: '1.65rem',
-                background: `linear-gradient(135deg, ${country.color}, #07111e)`,
-                borderColor: country.accent,
-              }}
-            >
-              {getInitials(player.name)}
-            </div>
+            <PlayerAvatar key={player.id} player={player} size={94} borderRadius={18} />
 
             <div style={{ flex: 1, minWidth: 240 }}>
               <div className="badge-row" style={{ marginBottom: 8 }}>

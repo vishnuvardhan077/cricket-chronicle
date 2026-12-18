@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { LayoutGrid, List, RotateCcw, Search } from 'lucide-react';
 import { COUNTRIES, ERAS } from '../data/countries.js';
 import { getPlayerTotals, PLAYERS } from '../data/players.js';
+import PlayerAvatar from '../components/PlayerAvatar.jsx';
 import PlayerCard from '../components/PlayerCard.jsx';
 
 export default function PlayersDirectoryView({
@@ -325,7 +326,12 @@ export default function PlayersDirectoryView({
                     className="clickable-row"
                     onClick={() => onSelectPlayer(p)}
                   >
-                    <td style={{ fontWeight: 700 }}>{p.name}</td>
+                    <td style={{ fontWeight: 700 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <PlayerAvatar player={p} size={34} borderRadius={8} showJersey={false} />
+                        <span>{p.name}</span>
+                      </div>
+                    </td>
                     <td>
                       {c?.flag} {c?.name || p.country}
                     </td>

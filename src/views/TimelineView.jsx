@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2, History } from 'lucide-react';
 import { COUNTRIES, ERAS } from '../data/countries.js';
 import { PLAYERS } from '../data/players.js';
+import PlayerAvatar from '../components/PlayerAvatar.jsx';
 
 export default function TimelineView({ onSelectPlayer }) {
   return (
@@ -67,9 +68,10 @@ export default function TimelineView({ onSelectPlayer }) {
                           key={p.id}
                           type="button"
                           className="btn-secondary"
-                          style={{ padding: '6px 11px', fontSize: '0.81rem' }}
+                          style={{ padding: '5px 10px', fontSize: '0.81rem' }}
                           onClick={() => onSelectPlayer(p)}
                         >
+                          <PlayerAvatar player={p} size={24} borderRadius={999} showJersey={false} />
                           <span>{c?.flag}</span>
                           <span>{p.name}</span>
                           <span style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>

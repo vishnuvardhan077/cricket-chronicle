@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { GitCompare, Sparkles } from 'lucide-react';
 import { COUNTRIES } from '../data/countries.js';
-import { getInitials, getPlayerTotals, PLAYERS } from '../data/players.js';
+import { getPlayerTotals, PLAYERS } from '../data/players.js';
+import PlayerAvatar from '../components/PlayerAvatar.jsx';
 
 const PRESET_MATCHUPS = [
   { label: 'Greatest Batters Across Eras', ids: ['don-bradman', 'sachin-tendulkar', 'virat-kohli'] },
@@ -188,17 +189,7 @@ export default function CompareView({ initialPlayerIds, onSelectPlayer }) {
               }}
               onClick={() => onSelectPlayer(p)}
             >
-              <div
-                className="player-avatar"
-                style={{
-                  width: 48,
-                  height: 48,
-                  fontSize: '1rem',
-                  background: `linear-gradient(135deg, ${c?.color || '#1b5eb8'}, #0b192c)`,
-                }}
-              >
-                {getInitials(p.name)}
-              </div>
+              <PlayerAvatar key={p.id} player={p} size={52} borderRadius={12} showJersey={false} />
               <div>
                 <div style={{ fontWeight: 700, fontSize: '1.02rem' }}>{p.name}</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
